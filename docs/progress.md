@@ -3,6 +3,62 @@
 Newest first. Every session ends with an entry: what changed, what is open,
 what to pick up next.
 
+## 2026-12-03 — Session 4 (Codex, research and Werkstatt integration)
+
+- Brought the cyanotype Werkstatt update into the branching research branch.
+  Both tracks had added a progress entry in the same place. This log now keeps
+  both entries and the branch includes the revised data and search queries.
+- Validated the combined branch with its committed manifests and with Ghefar's
+  83 local candidates loaded for validation. Confirmed the Werkstatt server
+  serves the redesigned app and the revised research data together.
+- Next, review the candidate shortlist in the Light table and choose the
+  vessel and root images to show in Pair view.
+
+## 2026-12-03 — Session 3 (Codex, branching research and art direction)
+
+**Changed**
+
+- Reviewed `rel_001`–`rel_005` and `rel_011`–`rel_013` against opened studies.
+  Verified `rel_001`, `002`, `004`, `005`, `011`, and `012` at their recorded
+  levels. Retinal vessels–lightning is morphological. Delta channels and leaf
+  xylem both distribute from an inlet. Both mathematical comparisons,
+  `rel_003` and `rel_013`, remain candidates.
+- Added 12 source records and confirmed four existing records. The register
+  records the scope of each check, including cases limited to an abstract.
+- Rewrote `search_terms` for all 14 branching systems, giving each three
+  targeted queries. The collector tries them in order and can fill its per-source
+  quota from the first hit set, so put the preferred subject and view first.
+- Documented 20 individually licence-checked leads and a proposed eight-second
+  morph in [branching-research.md](branching-research.md). The gallery collector
+  and asset manifests remain as they were. Existing local candidates remain in
+  Ghefar's checkout, and image promotion is a human review step.
+
+**Tested**
+
+- Ghefar's earlier generic `tree_roots` dry run returned 10 combined results
+  with nothing written. The local checkout now contains 83 candidates from
+  separate collection work.
+- After a restricted-network attempt failed to resolve both providers, live
+  dry runs compared query variants. The final `pattern branching --count 6
+  --dry-run` returned 66 results across all 14 systems and wrote no records.
+  `tree with exposed roots` returned six exposed-root photos from both providers
+  combined, without the paintings or architecture in the generic run. The hand
+  vessel search returned four, including the 1896 angiogram. Surface veins
+  yielded one anatomy plate. Results elsewhere still include loosely related or
+  off-topic material. The dry-run total counts results per system.
+- The repository validator passes with 50 systems, 18 patterns, 28 relationships
+  (6 verified), 26 sources (16 checked), and the unchanged committed manifests.
+  The updated data also pass with the 83 existing local candidates loaded.
+
+**Open and next**
+
+- Compare the existing candidates with the shortlist in the Werkstatt. Ghefar
+  can approve the two inputs for a matched still study. Render and show the
+  first morph to five people before adding gallery features.
+- A specimen-level comparison with standard DLA is still needed for `rel_003`.
+  A common model or metric tested on measured arbors and crowns is still needed
+  for `rel_013`.
+
 ## 2026-12-03 — Session 3 (Claude, engineering + design)
 
 **Changed**
