@@ -5,6 +5,11 @@ new row, not editing an old one.
 
 | Date | Decision | Why |
 | --- | --- | --- |
+| 2026-12-03 | Werkstatt visual identity: cyanotype palette, Source Serif 4 + Atkinson Hyperlegible (bundled, OFL) | Grounded in the subject (Atkins' botanical sun prints, the X-ray convention) instead of generic dark-UI defaults; works offline. |
+| 2026-12-03 | Numbers set in the serif | Atkinson's slashed zero made "10 mm" read as "1Ø mm"; Ø means diameter. |
+| 2026-12-03 | Three modes: Explore, pair view, light table; the kinship line is the pair view's transition slider | The relationship is the content, so it gets the one bold element; review needed a dedicated, keyboard-first mode. |
+| 2026-12-03 | `serve.py` gains POST /api/promote and /api/dismiss, guarded by a custom header, validated with rollback | Keep/drop from the browser without the terminal; a foreign page cannot trigger writes; a write can never leave the data invalid. |
+| 2026-12-03 | Placeholders show a faint pattern mark and "No image yet", never a fake image of the system | The old identical tree sketches implied a sameness the kinship labels do not claim. |
 | 2026-12-03 | Image collection via Openverse + Wikimedia Commons APIs into `creative/candidates.json`; promote/dismiss by hand | Keeps unreviewed material apart from the curated library; no downloads, so no media in Git. |
 | 2026-12-03 | Accept only CC0, PD, CC BY, CC BY-SA by default; ND never; NC only with `--allow-nc` as `private_only` | Adaptations are the point of the project; NC blocks publishing. |
 | 2026-12-03 | Assets gain `thumb_url`, `license_url` and engine `unknown`; systems gain `search_terms` | Thumbnails keep the gallery light; engine stays unknown until a person reviews the image. |

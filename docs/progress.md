@@ -3,6 +3,17 @@
 Newest first. Every session ends with an entry: what changed, what is open,
 what to pick up next.
 
+## 2026-12-03 — Session 4 (Codex, research and Werkstatt integration)
+
+- Brought the cyanotype Werkstatt update into the branching research branch.
+  Both tracks had added a progress entry in the same place. This log now keeps
+  both entries and the branch includes the revised data and search queries.
+- Validated the combined branch with its committed manifests and with Ghefar's
+  83 local candidates loaded for validation. Confirmed the Werkstatt server
+  serves the redesigned app and the revised research data together.
+- Next, review the candidate shortlist in the Light table and choose the
+  vessel and root images to show in Pair view.
+
 ## 2026-12-03 — Session 3 (Codex, branching research and art direction)
 
 **Changed**
@@ -47,6 +58,37 @@ what to pick up next.
 - A specimen-level comparison with standard DLA is still needed for `rel_003`.
   A common model or metric tested on measured arbors and crowns is still needed
   for `rel_013`.
+
+## 2026-12-03 — Session 3 (Claude, engineering + design)
+
+**Changed**
+- Werkstatt redesigned (see decisions): cyanotype identity, bundled fonts,
+  three modes in the URL (`#mode=explore|pair|review`).
+- Explore: pattern list, collapsible research filters, journeys, your walk;
+  specimen plates; detail with scale breadcrumb, zoom-in parts, kin list.
+- Pair view: stacked images crossfaded by the kinship-line slider, play and
+  pause (reduced motion respected), swap sides, continue, evidence, image pickers.
+- Light table: one candidate at a time, licence and source, keep/approve/drop
+  with reason/skip, K/D/S/arrow keys, filmstrip, per-system filter.
+- `serve.py`: save endpoints with header guard, validation and rollback.
+  `collect.py` exposes `promote_ids()` / `dismiss_ids()`; `validate.py`
+  exposes `run_checks()`.
+
+**Tested**
+- Screenshots of every mode, desktop and phone width, two critique passes
+  (fixed: slashed zeros, thin pair line, mobile header overflow).
+- Contrast: body text 11.6:1, secondary 5.7:1, signal 6.8:1 on the ground colour.
+- Endpoints: guard refuses foreign requests, bad input rejected, rollback
+  restores files when the contract would break, keyboard keep works.
+- Collector tests and validator pass.
+
+**Next**
+- Ghefar: first live collection run, then review on the light table.
+- Five-person rule now applies: show the vessel → root pair view to five
+  people before adding Werkstatt features.
+- Note: the cyanotype palette styles the Werkstatt tool only.
+  `creative/visual.json` (the artwork's identity) is untouched and still a
+  draft for the art direction track.
 
 ## 2026-12-03 — Session 2 (Claude, engineering)
 

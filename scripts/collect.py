@@ -361,33 +361,55 @@ def _take(cands, ids):
     taken = [c for c in cands["candidates"] if c["id"] in want]
     missing = want - {c["id"] for c in taken}
     if missing:
-        sys.exit(f"Not in candidates: {', '.join(sorted(missing))}")
+        raise ValueError(f"Not in candidates: {', '.join(sorted(missing))}")
     cands["candidates"] = [c for c in cands["candidates"] if c["id"] not in want]
     return taken
 
 
-def cmd_promote(args, systems, assets, cands) -> None:
-    taken = _take(cands, args.ids)
+def promote_ids(ids, approve: bool = False) -> list[str]:
+    """Move candidates into assets.json. Returns the new asset ids. Raises ValueError."""
+    _, assets, cands = load_state()
+    taken = _take(cands, ids)
+    new_ids = []
     for c in taken:
         c["id"] = c["id"].removeprefix("cand_")
-        c["approved"] = bool(args.approve) and not c["private_only"]
+        c["approved"] = bool(approve) and not c["private_only"]
         c["notes"] = c.get("notes", "") + f" Promoted {dt.date.today().isoformat()}."
         if any(a["id"] == c["id"] for a in assets["assets"]):
-            sys.exit(f"An asset with id '{c['id']}' already exists.")
+            raise ValueError(f"An asset with id '{c['id']}' already exists.")
         assets["assets"].append(c)
+        new_ids.append(c["id"])
     write_json(ASSETS, assets)
     write_json(CANDIDATES, cands)
-    print(f"Promoted {len(taken)} candidate(s) to creative/assets.json"
+    return new_ids
+
+
+def dismiss_ids(ids, reason: str | None = None) -> int:
+    """Remove candidates and remember them so they are never proposed again. Raises ValueError."""
+    _, _, cands = load_state()
+    taken = _take(cands, ids)
+    for c in taken:
+        cands["dismissed"].append({"url": c["url"], "source_url": c["source_url"],
+                                   "reason": reason or "dismissed in review"})
+    write_json(CANDIDATES, cands)
+    return len(taken)
+
+
+def cmd_promote(args, systems, assets, cands) -> None:
+    try:
+        new_ids = promote_ids(args.ids, args.approve)
+    except ValueError as exc:
+        sys.exit(str(exc))
+    print(f"Promoted {len(new_ids)} candidate(s) to creative/assets.json"
           + (" (approved)" if args.approve else " (approved=false: review, then set approved)"))
 
 
 def cmd_dismiss(args, systems, assets, cands) -> None:
-    taken = _take(cands, args.ids)
-    for c in taken:
-        cands["dismissed"].append({"url": c["url"], "source_url": c["source_url"],
-                                   "reason": args.reason or "dismissed in review"})
-    write_json(CANDIDATES, cands)
-    print(f"Dismissed {len(taken)} candidate(s); they will not be proposed again.")
+    try:
+        n = dismiss_ids(args.ids, args.reason)
+    except ValueError as exc:
+        sys.exit(str(exc))
+    print(f"Dismissed {n} candidate(s); they will not be proposed again.")
 
 
 def main() -> None:

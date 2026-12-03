@@ -245,13 +245,19 @@ def summary(data: dict) -> str:
             f"{len(data.get('journeys', {}).get('journeys', []))} journeys")
 
 
-def main() -> int:
-    quiet = "--quiet" in sys.argv
+def run_checks() -> tuple[dict, Report]:
+    """Run every check; used by main() and by the gallery's save endpoints."""
     report = Report()
     data = load(report)
     check_schemas(data, report)
     check_references(data, report)
     check_no_media_in_repo(report)
+    return data, report
+
+
+def main() -> int:
+    quiet = "--quiet" in sys.argv
+    data, report = run_checks()
 
     if not quiet:
         print(summary(data))
