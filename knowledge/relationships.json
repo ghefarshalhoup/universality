@@ -8,13 +8,13 @@
       "pattern": "branching",
       "kinship": "functional",
       "verdict": "first_journey",
-      "status": "candidate",
+      "status": "verified",
       "sources": [
-        "west_brown_enquist_1997",
-        "savage_2008"
+        "fazan_2004",
+        "bleby_2010"
       ],
-      "visual_handle": "Tapering branches; red turns to brown; camera zooms out",
-      "note": "Both transport networks. Vessels sprout toward tissue that needs oxygen; roots grow by hormone-guided elongation and respond to gravity.",
+      "visual_handle": "Match a main vessel and two branch forks to coarse roots. Hold the frame while finer branches and surface texture change.",
+      "note": "Palmar arteries distribute blood to the digits. Tree roots take up soil water and their xylem carries it toward the stem during transpiration. The shared function is fluid transport through branching conduits. Their flow circuits and development differ.",
       "origin": "concept_doc",
       "transition": null
     },
@@ -25,12 +25,14 @@
       "pattern": "branching",
       "kinship": "mechanistic",
       "verdict": "strong",
-      "status": "candidate",
+      "status": "verified",
       "sources": [
+        "kotovsky_2019",
+        "sturge_2026",
         "niemeyer_1984"
       ],
-      "visual_handle": "The same discharge, frozen in plastic",
-      "note": "Both are dielectric breakdown: the same physics at two scales.",
+      "visual_handle": "A branching flash match-cuts to permanent channels inside clear acrylic.",
+      "note": "Lightning channels in air and electrical trees in electron-charged acrylic both form through electric-field-driven dielectric breakdown. The acrylic figure preserves channels in a solid. Channel propagation depends on the medium and experimental conditions.",
       "origin": "new",
       "transition": null
     },
@@ -39,14 +41,15 @@
       "source": "manganese_dendrites",
       "target": "dla_cluster",
       "pattern": "branching",
-      "kinship": "mechanistic",
+      "kinship": "mathematical",
       "verdict": "strong",
       "status": "candidate",
       "sources": [
-        "witten_sander_1981"
+        "witten_sander_1981",
+        "hou_2023"
       ],
-      "visual_handle": "Feathery fractal growth",
-      "note": "Both are diffusion-limited growth. The dendrites are often mistaken for plant fossils.",
+      "visual_handle": "Compare the taper and spacing of feathery mineral branches with a simulated cluster.",
+      "note": "Use diffusion-limited aggregation as a model to test against planar manganese dendrites on rock. A study of three-dimensional manganese dendrites found nanoparticle attachment, with fluid-pulse effects and scale-dependent fractal dimension. A fit of standard DLA to the planar specimens in this comparison remains open.",
       "origin": "new",
       "transition": null
     },
@@ -57,12 +60,14 @@
       "pattern": "branching",
       "kinship": "functional",
       "verdict": "strong",
-      "status": "candidate",
+      "status": "verified",
       "sources": [
-        "west_brown_enquist_1997"
+        "weibel_2005",
+        "kukk_2015",
+        "santiago_mulkey_2003"
       ],
-      "visual_handle": "Inverted silhouette; breath and leaves",
-      "note": "Both are gas-exchange surfaces built by branching, but grown by different processes.",
+      "visual_handle": "Match a bronchial bifurcation to a crown fork, then reveal foliage at the branch tips.",
+      "note": "Both branching architectures help bring air into contact with distributed exchange surfaces. Airways ventilate alveoli, where pulmonary gas exchange occurs. Tree crown branches position foliage in ambient air and light, and leaves exchange gases through stomata.",
       "origin": "collage",
       "transition": null
     },
@@ -73,12 +78,13 @@
       "pattern": "branching",
       "kinship": "functional",
       "verdict": "strong",
-      "status": "candidate",
+      "status": "verified",
       "sources": [
+        "lhuaire_2022",
         "katifori_2010"
       ],
-      "visual_handle": "Vessels under a skin; fluid moving through",
-      "note": "Both distribute fluid. Leaf veins add loops that survive damage. Replaces the collage's palm-lines pair.",
+      "visual_handle": "Branching lines beneath a surface resolve into a cleared leaf with visible loops.",
+      "note": "Superficial hand veins collect blood for venous return. Leaf xylem distributes water into the leaf, and connected loops in some leaves offer alternate paths after vein damage. Both are fluid transport networks with different main flow directions and roles.",
       "origin": "new",
       "transition": null
     },
@@ -164,14 +170,15 @@
       "source": "retinal_capillaries",
       "target": "lightning",
       "pattern": "branching",
-      "kinship": "mathematical",
+      "kinship": "morphological",
       "verdict": "good",
-      "status": "candidate",
+      "status": "verified",
       "sources": [
-        "niemeyer_1984"
+        "fruttiger_2002",
+        "kotovsky_2019"
       ],
-      "visual_handle": "A thin bright branching line; a flash",
-      "note": "Shared branching geometry. Capillaries grow by sprouting; lightning by dielectric breakdown.",
+      "visual_handle": "A branching vessel silhouette match-cuts to a luminous lightning channel.",
+      "note": "The comparison is limited to visible branching in the retinal vasculature and in some lightning leaders. The primary mouse retinal network develops by angiogenesis, and lightning channels form by electrical breakdown. A shared quantitative branching law remains unestablished.",
       "origin": "collage",
       "transition": null
     },
@@ -182,12 +189,13 @@
       "pattern": "branching",
       "kinship": "functional",
       "verdict": "good",
-      "status": "candidate",
+      "status": "verified",
       "sources": [
+        "shaw_2016",
         "katifori_2010"
       ],
-      "visual_handle": "Channels of water become veins of sap",
-      "note": "Rivers collect, leaves distribute: same network job, opposite direction.",
+      "visual_handle": "Trace an inlet into branching delta outlets, then match it to the base of a leaf midrib.",
+      "note": "A river-dominated delta distributes water and sediment from a feeder channel toward the receiving basin. Leaf xylem distributes water supplied at the petiole across the leaf. The analogy concerns distribution from an inlet through branches. Channels evolve through sediment transport and veins develop as living tissue.",
       "origin": "new",
       "transition": null
     },
@@ -199,9 +207,12 @@
       "kinship": "mathematical",
       "verdict": "good",
       "status": "candidate",
-      "sources": [],
-      "visual_handle": "Space-filling branches, dark on light",
-      "note": "Both branch to fill space and reach targets; growth mechanisms differ.",
+      "sources": [
+        "cuntz_2010",
+        "runions_2007"
+      ],
+      "visual_handle": "Match a dendritic arbor to an isolated crown with legible outer twigs.",
+      "note": "Both display branching arbors. Neuronal wiring models and botanical space colonization models each use spatial inputs to reproduce forms in their own domain. A shared quantitative model or branching statistic tested on both systems remains to be demonstrated.",
       "origin": "new",
       "transition": null
     },

@@ -3,6 +3,48 @@
 Newest first. Every session ends with an entry: what changed, what is open,
 what to pick up next.
 
+## 2026-12-03 — Session 3 (Codex, branching research and art direction)
+
+**Changed**
+
+- Reviewed `rel_001`–`rel_005` and `rel_011`–`rel_013` against opened studies.
+  Verified `rel_001`, `002`, `004`, `005`, `011`, and `012` at their recorded
+  levels. Retinal vessels–lightning is morphological. Delta channels and leaf
+  xylem both distribute from an inlet. Both mathematical comparisons,
+  `rel_003` and `rel_013`, remain candidates.
+- Added 12 source records and confirmed four existing records. The register
+  records the scope of each check, including cases limited to an abstract.
+- Rewrote `search_terms` for all 14 branching systems, giving each three
+  targeted queries. The collector tries them in order and can fill its per-source
+  quota from the first hit set, so put the preferred subject and view first.
+- Documented 20 individually licence-checked leads and a proposed eight-second
+  morph in [branching-research.md](branching-research.md). The gallery collector
+  and asset manifests remain as they were. Existing local candidates remain in
+  Ghefar's checkout, and image promotion is a human review step.
+
+**Tested**
+
+- Ghefar's earlier generic `tree_roots` dry run returned 10 combined results
+  with nothing written. The local checkout now contains 83 candidates from
+  separate collection work.
+- A dry run of the new root queries in the research checkout attempted all
+  three queries on both providers. Both provider hostnames failed to resolve
+  from this session, so relevance and hit counts remain unmeasured. The run
+  wrote no candidate records.
+- The repository validator passes with 50 systems, 18 patterns, 28 relationships
+  (6 verified), 26 sources (16 checked), and the unchanged committed manifests.
+  The updated data also pass with the 83 existing local candidates loaded.
+
+**Open and next**
+
+- Compare the existing candidates with the shortlist in the Werkstatt and
+  rerun the targeted root dry run where both provider APIs are reachable.
+  Ghefar can then approve the two inputs for a matched still study. Render and
+  show the first morph to five people before adding gallery features.
+- A specimen-level comparison with standard DLA is still needed for `rel_003`.
+  A common model or metric tested on measured arbors and crowns is still needed
+  for `rel_013`.
+
 ## 2026-12-03 — Session 2 (Claude, engineering)
 
 **Changed**
