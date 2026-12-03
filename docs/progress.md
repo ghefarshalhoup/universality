@@ -27,20 +27,23 @@ what to pick up next.
 - Ghefar's earlier generic `tree_roots` dry run returned 10 combined results
   with nothing written. The local checkout now contains 83 candidates from
   separate collection work.
-- A dry run of the new root queries in the research checkout attempted all
-  three queries on both providers. Both provider hostnames failed to resolve
-  from this session, so relevance and hit counts remain unmeasured. The run
-  wrote no candidate records.
+- After a restricted-network attempt failed to resolve both providers, live
+  dry runs compared query variants. The final `pattern branching --count 6
+  --dry-run` returned 66 results across all 14 systems and wrote no records.
+  `tree with exposed roots` returned six exposed-root photos from both providers
+  combined, without the paintings or architecture in the generic run. The hand
+  vessel search returned four, including the 1896 angiogram. Surface veins
+  yielded one anatomy plate. Results elsewhere still include loosely related or
+  off-topic material. The dry-run total counts results per system.
 - The repository validator passes with 50 systems, 18 patterns, 28 relationships
   (6 verified), 26 sources (16 checked), and the unchanged committed manifests.
   The updated data also pass with the 83 existing local candidates loaded.
 
 **Open and next**
 
-- Compare the existing candidates with the shortlist in the Werkstatt and
-  rerun the targeted root dry run where both provider APIs are reachable.
-  Ghefar can then approve the two inputs for a matched still study. Render and
-  show the first morph to five people before adding gallery features.
+- Compare the existing candidates with the shortlist in the Werkstatt. Ghefar
+  can approve the two inputs for a matched still study. Render and show the
+  first morph to five people before adding gallery features.
 - A specimen-level comparison with standard DLA is still needed for `rel_003`.
   A common model or metric tested on measured arbors and crowns is still needed
   for `rel_013`.
