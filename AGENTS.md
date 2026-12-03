@@ -63,6 +63,12 @@ journeys must label every hop with its own kinship level.
   allowed for private study only and must be marked `"private_only": true`.
 - Every generated asset records `provenance`: parent assets, prompt, model,
   date. Generated images are artwork, never evidence.
+- New reference images enter through `scripts/collect.py` as **candidates**
+  (`creative/candidates.json`, always `approved: false`). Only the human
+  promotes them to `assets.json` and sets `approved`. Do not hand-edit
+  candidates into assets, and never re-add a dismissed image.
+- Search API results are licence *claims*. Open the source page before
+  promoting; Commons licences can be wrong for multi-licensed files.
 
 ## Engineering constraints
 

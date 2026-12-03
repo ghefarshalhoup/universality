@@ -67,6 +67,11 @@
       "patterns": [
         "branching"
       ],
+      "search_terms": [
+        "hand angiography",
+        "hand arteries",
+        "blood vessels hand"
+      ],
       "generator": null,
       "description": ""
     },
@@ -81,6 +86,11 @@
       },
       "patterns": [
         "branching"
+      ],
+      "search_terms": [
+        "tree roots",
+        "exposed tree roots",
+        "root system"
       ],
       "generator": null,
       "description": ""
@@ -97,6 +107,10 @@
       "patterns": [
         "branching"
       ],
+      "search_terms": [
+        "lightning",
+        "lightning strike"
+      ],
       "generator": null,
       "description": ""
     },
@@ -111,6 +125,9 @@
       },
       "patterns": [
         "branching"
+      ],
+      "search_terms": [
+        "Lichtenberg figure"
       ],
       "generator": null,
       "description": ""
@@ -127,6 +144,10 @@
       "patterns": [
         "branching"
       ],
+      "search_terms": [
+        "manganese dendrites",
+        "pyrolusite dendrites"
+      ],
       "generator": null,
       "description": ""
     },
@@ -141,6 +162,10 @@
       },
       "patterns": [
         "branching"
+      ],
+      "search_terms": [
+        "diffusion limited aggregation",
+        "electrodeposition dendrite"
       ],
       "generator": null,
       "description": ""
@@ -157,6 +182,11 @@
       "patterns": [
         "branching"
       ],
+      "search_terms": [
+        "bronchial tree",
+        "bronchial tree cast",
+        "lung bronchi"
+      ],
       "generator": null,
       "description": ""
     },
@@ -172,6 +202,11 @@
       "patterns": [
         "branching"
       ],
+      "search_terms": [
+        "tree crown from below",
+        "tree canopy branches",
+        "bare tree branches"
+      ],
       "generator": null,
       "description": ""
     },
@@ -186,6 +221,10 @@
       },
       "patterns": [
         "branching"
+      ],
+      "search_terms": [
+        "veins back of hand",
+        "hand veins"
       ],
       "generator": null,
       "description": ""
@@ -204,6 +243,11 @@
         "network",
         "lines"
       ],
+      "search_terms": [
+        "leaf venation",
+        "leaf veins macro",
+        "skeleton leaf"
+      ],
       "generator": null,
       "description": ""
     },
@@ -218,6 +262,10 @@
       },
       "patterns": [
         "branching"
+      ],
+      "search_terms": [
+        "retina fundus blood vessels",
+        "retinal vessels"
       ],
       "generator": null,
       "description": ""
@@ -234,6 +282,10 @@
       "patterns": [
         "branching"
       ],
+      "search_terms": [
+        "river delta satellite",
+        "river delta aerial"
+      ],
       "generator": null,
       "description": ""
     },
@@ -249,6 +301,11 @@
       "patterns": [
         "branching"
       ],
+      "search_terms": [
+        "neuron dendrites",
+        "Purkinje cell",
+        "Golgi stain neuron"
+      ],
       "generator": null,
       "description": ""
     },
@@ -263,6 +320,9 @@
       },
       "patterns": [
         "branching"
+      ],
+      "search_terms": [
+        "open hand palm"
       ],
       "generator": null,
       "description": ""

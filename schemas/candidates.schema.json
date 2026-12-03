@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universality.local/schemas/candidates.schema.json",
+  "title": "Candidates \u2014 unreviewed reference images found by scripts/collect.py",
+  "description": "Same record shape as assets. Review in the gallery, then `collect.py promote` or `collect.py dismiss`.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "candidates",
+    "dismissed"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "assets.schema.json#/$defs/asset"
+          },
+          {
+            "properties": {
+              "id": {
+                "pattern": "^cand_[a-z0-9_]+$"
+              },
+              "approved": {
+                "const": false
+              }
+            }
+          }
+        ]
+      }
+    },
+    "dismissed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "source_url"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

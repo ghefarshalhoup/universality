@@ -29,6 +29,7 @@ async function load() {
     "../knowledge/systems.json", "../knowledge/patterns.json", "../knowledge/relationships.json",
     "../knowledge/sources.json", "../creative/assets.json", "../creative/visual.json", "../creative/journeys.json",
   ].map(loadJSON));
+  const candidates = await loadJSON("../creative/candidates.json").catch(() => ({ candidates: [] }));
   const byId = arr => Object.fromEntries(arr.map(x => [x.id, x]));
   D = {
     systems: systems.systems, sys: byId(systems.systems),
@@ -36,6 +37,7 @@ async function load() {
     rels: relationships.relationships,
     src: byId(sources.sources),
     assets: assets.assets,
+    cands: candidates.candidates || [],
     visual,
     journeys: journeys.journeys, jour: byId(journeys.journeys),
   };
@@ -94,11 +96,13 @@ function kinLine(level) {
 
 const relsOf = sid => D.rels.filter(r => (r.source === sid || r.target === sid));
 const visibleRel = r => state.kinship.has(r.kinship) && state.status.has(r.status);
-const assetsOf = sid => D.assets.filter(a => a.systems.includes(sid));
-const assetSrc = a => a.file ? `/media/${a.file}` : a.url;
+const assetsOf = sid => D.assets.filter(a => a.systems.includes(sid))
+  .sort((a, b) => Number(b.approved) - Number(a.approved));
+const candidatesOf = sid => D.cands.filter(a => a.systems.includes(sid));
+const assetSrc = a => a.thumb_url || (a.file ? `/media/${a.file}` : a.url);
 
 function thumbFor(s, cls) {
-  const asset = assetsOf(s.id)[0];
+  const asset = assetsOf(s.id)[0] || candidatesOf(s.id)[0];
   if (asset) {
     const img = el("img", { class: cls, src: assetSrc(asset), alt: asset.title, loading: "lazy" });
     img.addEventListener("error", () => img.replaceWith(canvasFor(s, cls)), { once: true });
@@ -135,7 +139,7 @@ function go(changes) { Object.assign(state, changes); writeHash(); render(); }
 function renderStats() {
   const v = D.rels.filter(r => r.status === "verified").length;
   document.getElementById("stats").textContent =
-    `${D.systems.length} systems · ${D.rels.length} relationships (${v} verified) · ${D.assets.length} images`;
+    `${D.systems.length} systems · ${D.rels.length} relationships (${v} verified) · ${D.assets.length} image${D.assets.length === 1 ? "" : "s"} · ${D.cands.length} candidate${D.cands.length === 1 ? "" : "s"}`;
 }
 
 function renderPatterns() {
@@ -227,6 +231,7 @@ function renderSystem(aside) {
   const rank = { first_journey: 0, strong: 1, good: 2, rhyme_only: 3 };
   rels.sort((a, b) => KINSHIP.indexOf(a.kinship) - KINSHIP.indexOf(b.kinship) || rank[a.verdict] - rank[b.verdict]);
   const assets = assetsOf(s.id);
+  const cands = candidatesOf(s.id);
 
   aside.replaceChildren(...[
     el("button", { class: "close", "aria-label": "Close", onclick: () => go({ system: null }) }, "×"),
@@ -258,6 +263,16 @@ function renderSystem(aside) {
     assets.length ? el("div", { class: "assets" }, assets.map(a => el("figure", {},
       el("img", { src: assetSrc(a), alt: a.title, loading: "lazy" }),
       el("figcaption", {}, `${a.credit} · ${a.license}${a.engine === "generative_ai" ? " · AI" : ""}`)))) : null,
+
+    cands.length ? el("h3", {}, `Candidates · ${cands.length} · not reviewed`) : null,
+    cands.length ? el("p", { class: "desc" }, "Found by scripts/collect.py. Open the source to check licence and content, then promote or dismiss by id.") : null,
+    cands.length ? el("div", { class: "assets" }, cands.map(a => el("figure", { class: "cand" },
+      el("a", { href: a.source_url, target: "_blank", rel: "noopener", title: a.title },
+        el("img", { src: assetSrc(a), alt: a.title, loading: "lazy", referrerpolicy: "no-referrer" })),
+      el("figcaption", {}, `${a.license}${a.private_only ? " · private" : ""}`),
+      el("button", { class: "cand-id", title: "Copy id", onclick: e => {
+        navigator.clipboard?.writeText(a.id); e.currentTarget.textContent = "copied";
+      } }, "copy id")))) : null,
 
     el("p", { class: "honest" }, "Kinship labels are claims. A relationship stays a candidate until a source someone actually opened supports it."),
   ].filter(Boolean));

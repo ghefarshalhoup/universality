@@ -29,6 +29,7 @@ FILES = {
     "relationships": ("knowledge/relationships.json", "schemas/relationships.schema.json"),
     "sources": ("knowledge/sources.json", "schemas/sources.schema.json"),
     "assets": ("creative/assets.json", "schemas/assets.schema.json"),
+    "candidates": ("creative/candidates.json", "schemas/candidates.schema.json"),
     "visual": ("creative/visual.json", "schemas/visual.schema.json"),
     "journeys": ("creative/journeys.json", "schemas/journeys.schema.json"),
 }
@@ -64,15 +65,17 @@ def load(report: Report) -> dict:
 def check_schemas(data: dict, report: Report) -> None:
     try:
         from jsonschema import Draft202012Validator
+        from referencing import Registry, Resource
     except ImportError:
         report.warn("schemas", "jsonschema not installed; skipping schema checks "
                     "(pip install -r requirements.txt)")
         return
+    schemas = {k: json.loads((ROOT / sp).read_text(encoding="utf-8")) for k, (_, sp) in FILES.items()}
+    registry = Registry().with_resources((s["$id"], Resource.from_contents(s)) for s in schemas.values())
     for key, (path, schema_path) in FILES.items():
         if key not in data:
             continue
-        schema = json.loads((ROOT / schema_path).read_text(encoding="utf-8"))
-        validator = Draft202012Validator(schema)
+        validator = Draft202012Validator(schemas[key], registry=registry)
         for err in sorted(validator.iter_errors(data[key]), key=lambda e: list(e.path)):
             loc = "/".join(str(p) for p in err.path) or "(root)"
             report.error(f"{path} {loc}", err.message)
@@ -94,6 +97,9 @@ def check_references(data: dict, report: Report) -> None:
     rels = index(data.get("relationships", {}).get("relationships", []), "relationships.json", report)
     sources = index(data.get("sources", {}).get("sources", []), "sources.json", report)
     assets = index(data.get("assets", {}).get("assets", []), "assets.json", report)
+    candidates = index(data.get("candidates", {}).get("candidates", []), "candidates.json", report)
+    for cid in set(assets) & set(candidates):
+        report.error("candidates.json", f"id '{cid}' is also in assets.json")
     journeys = data.get("journeys", {}).get("journeys", [])
 
     # Systems: parents and patterns exist; no part-of cycles.
@@ -149,29 +155,31 @@ def check_references(data: dict, report: Report) -> None:
         if r.get("verdict") == "rhyme_only" and r.get("kinship") != "morphological":
             report.warn(where, "verdict 'rhyme_only' but kinship is not 'morphological'")
 
-    # Assets: systems, patterns, parents exist; licence and provenance rules.
-    for aid, a in assets.items():
-        where = f"assets.json {aid}"
-        for s in a.get("systems", []):
-            if s not in systems:
-                report.error(where, f"system '{s}' does not exist")
-        for p in a.get("patterns", []):
-            if p not in patterns:
-                report.error(where, f"pattern '{p}' does not exist")
-        lic = a.get("license", "").upper()
-        if "NC" in lic.replace("-", " ").split() or "-NC" in lic:
-            if not a.get("private_only"):
+    # Assets and candidates: systems, patterns, parents exist; licence and provenance rules.
+    for fname, items in (("assets.json", assets), ("candidates.json", candidates)):
+        for aid, a in items.items():
+            where = f"{fname} {aid}"
+            for s in a.get("systems", []):
+                if s not in systems:
+                    report.error(where, f"system '{s}' does not exist")
+            for p in a.get("patterns", []):
+                if p not in patterns:
+                    report.error(where, f"pattern '{p}' does not exist")
+            lic = a.get("license", "").upper()
+            if "-ND" in lic:
+                report.error(where, f"licence '{a.get('license')}' forbids adaptations (ND)")
+            if "-NC" in lic and not a.get("private_only"):
                 report.error(where, f"licence '{a.get('license')}' is non-commercial: set private_only to true")
-        if a.get("private_only") and a.get("approved"):
-            report.warn(where, "is private_only but approved for published work")
-        prov = a.get("provenance")
-        if prov:
-            for parent in prov.get("parents", []):
-                if parent not in assets:
-                    report.error(where, f"provenance parent '{parent}' does not exist")
-        f = a.get("file")
-        if f and (ROOT / f).exists():
-            report.error(where, f"file '{f}' resolves inside the repository; media belong in the external folder")
+            if a.get("private_only") and a.get("approved"):
+                report.warn(where, "is private_only but approved for published work")
+            prov = a.get("provenance")
+            if prov:
+                for parent in prov.get("parents", []):
+                    if parent not in assets:
+                        report.error(where, f"provenance parent '{parent}' does not exist in assets.json")
+            f = a.get("file")
+            if f and (ROOT / f).exists():
+                report.error(where, f"file '{f}' resolves inside the repository; media belong in the external folder")
 
     # Journeys: every step refers to real things; moves are consistent.
     for j in journeys:
@@ -233,6 +241,7 @@ def summary(data: dict) -> str:
             f"{by_status['rejected']} rejected) · "
             f"{len(srcs)} sources ({sum(1 for s in srcs if s.get('checked'))} checked) · "
             f"{len(data.get('assets', {}).get('assets', []))} assets · "
+            f"{len(data.get('candidates', {}).get('candidates', []))} candidates · "
             f"{len(data.get('journeys', {}).get('journeys', []))} journeys")
 
 

@@ -27,15 +27,38 @@ python scripts/serve.py                # open http://localhost:8000/app/
 python scripts/serve.py --media ~/UniversalityMedia   # show your local images
 ```
 
+On Windows, use `py` instead of `python` if `python` opens the Microsoft Store.
+
+## Collecting reference images
+
+`scripts/collect.py` searches Openverse and Wikimedia Commons for openly
+licensed images and writes **candidates** to `creative/candidates.json`. Nothing
+is downloaded: candidates point at remote images and thumbnails.
+
+```bash
+py scripts/collect.py search --system tree_roots --count 12
+py scripts/collect.py search --system lightning --query "lightning strike night" --count 8
+py scripts/collect.py pattern branching --count 6      # every branching system
+py scripts/collect.py list --system tree_roots
+py scripts/collect.py promote <candidate id>           # → creative/assets.json, approved=false
+py scripts/collect.py dismiss <candidate id> --reason "off topic"
+```
+
+Only licences that allow adaptations are accepted (CC0, public domain, CC BY,
+CC BY-SA). `--allow-nc` adds non-commercial images, marked `private_only`.
+Duplicates are skipped across sources, across runs and against dismissed
+images. Review candidates in the gallery (each system's panel), open the
+source page to confirm licence and content, then promote or dismiss.
+
 ## Repository layout
 
 ```
 AGENTS.md            Rules every AI session reads first
 docs/                Vision, roadmap, decisions, progress log
 knowledge/           What is true: systems, patterns, relationships, sources
-creative/            How it looks: assets manifest, visual identity, journeys
+creative/            How it looks: assets, candidates, visual identity, journeys
 schemas/             JSON Schemas — the data contract
-scripts/             validate.py, serve.py
+scripts/             validate.py, serve.py, collect.py
 app/                 The Werkstatt gallery (plain HTML/CSS/JS)
 ```
 

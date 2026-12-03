@@ -4,75 +4,229 @@
   "title": "Assets — manifest of images and videos kept OUTSIDE Git",
   "description": "`file` is a path relative to the external media folder. Every asset knows which systems and patterns it belongs to.",
   "type": "object",
-  "required": ["schema_version", "assets"],
+  "required": [
+    "schema_version",
+    "assets"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": 1 },
+    "schema_version": {
+      "const": 1
+    },
     "assets": {
       "type": "array",
-      "items": { "$ref": "#/$defs/asset" }
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
     }
   },
   "$defs": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
     "asset": {
       "type": "object",
-      "required": ["id", "kind", "engine", "title", "systems", "patterns", "source_url", "license", "credit", "private_only", "approved"],
+      "required": [
+        "id",
+        "kind",
+        "engine",
+        "title",
+        "systems",
+        "patterns",
+        "source_url",
+        "license",
+        "credit",
+        "private_only",
+        "approved"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "kind": { "enum": ["reference", "generated", "transition"] },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "reference",
+            "generated",
+            "transition"
+          ]
+        },
         "engine": {
-          "description": "How the image was made. None of these is evidence on its own.",
-          "enum": ["photography", "illustration", "scientific_imaging", "generative_ai", "procedural", "simulation"]
+          "description": "How the image was made. 'unknown' until reviewed. None of these is evidence on its own.",
+          "enum": [
+            "photography",
+            "illustration",
+            "scientific_imaging",
+            "generative_ai",
+            "procedural",
+            "simulation",
+            "unknown"
+          ]
         },
         "file": {
           "description": "Path inside the media folder, e.g. references/branching/hand_angiogram_01.jpg",
-          "oneOf": [{ "type": "string", "pattern": "^[^/].*" }, { "type": "null" }]
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[^/].*"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "url": {
           "description": "Remote image URL, if no local file.",
-          "oneOf": [{ "type": "string", "pattern": "^https?://" }, { "type": "null" }]
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
-        "title": { "type": "string" },
-        "systems": { "type": "array", "items": { "$ref": "#/$defs/id" }, "minItems": 1, "uniqueItems": true },
-        "patterns": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
-        "source_url": { "type": "string", "pattern": "^https?://|^generated$" },
+        "thumb_url": {
+          "description": "Small preview image for the gallery (keeps an old laptop fast).",
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https?://|^generated$"
+        },
         "license": {
           "description": "SPDX-style id where possible: CC0-1.0, PD, CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-SA-3.0, ...; 'own' for your own work.",
           "type": "string",
           "minLength": 2
         },
-        "credit": { "type": "string", "minLength": 1 },
+        "license_url": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "credit": {
+          "type": "string",
+          "minLength": 1
+        },
         "private_only": {
           "description": "true for NC or otherwise restricted material: study only, never in published work.",
           "type": "boolean"
         },
-        "approved": { "description": "Human approval for use in published work.", "type": "boolean" },
+        "approved": {
+          "description": "Human approval for use in published work.",
+          "type": "boolean"
+        },
         "provenance": {
           "type": "object",
-          "required": ["parents", "model", "created"],
+          "required": [
+            "parents",
+            "model",
+            "created"
+          ],
           "additionalProperties": false,
           "properties": {
-            "parents": { "type": "array", "items": { "$ref": "#/$defs/id" } },
-            "prompt": { "type": "string" },
-            "model": { "type": "string" },
-            "params": { "type": "object" },
-            "created": { "$ref": "#/$defs/date" }
+            "parents": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "params": {
+              "type": "object"
+            },
+            "created": {
+              "$ref": "#/$defs/date"
+            }
           }
         },
-        "notes": { "type": "string" }
+        "notes": {
+          "type": "string"
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "kind": { "enum": ["generated", "transition"] } } },
-          "then": { "required": ["provenance"] }
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "generated",
+                  "transition"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "provenance"
+            ]
+          }
         },
         {
           "anyOf": [
-            { "properties": { "file": { "type": "string" } }, "required": ["file"] },
-            { "properties": { "url": { "type": "string" } }, "required": ["url"] }
+            {
+              "properties": {
+                "file": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file"
+              ]
+            },
+            {
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            }
           ]
         }
       ]

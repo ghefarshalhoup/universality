@@ -4,57 +4,129 @@
   "title": "Systems — the nodes of the knowledge graph",
   "description": "Natural (or human-made) systems and their parts. Containers like human_body have parts via `parent`; the part-of links are the Scale axis.",
   "type": "object",
-  "required": ["schema_version", "systems"],
+  "required": [
+    "schema_version",
+    "systems"
+  ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "const": 1 },
+    "schema_version": {
+      "const": 1
+    },
     "systems": {
       "type": "array",
-      "items": { "$ref": "#/$defs/system" }
+      "items": {
+        "$ref": "#/$defs/system"
+      }
     }
   },
   "$defs": {
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
     "system": {
       "type": "object",
-      "required": ["id", "name", "domain", "parent", "scale", "patterns"],
+      "required": [
+        "id",
+        "name",
+        "domain",
+        "parent",
+        "scale",
+        "patterns"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "name": { "type": "string", "minLength": 1 },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
         "domain": {
-          "enum": ["biology", "botany", "mycology", "geology", "hydrology", "atmosphere", "astronomy", "physics", "chemistry", "human_made", "computation"]
+          "enum": [
+            "biology",
+            "botany",
+            "mycology",
+            "geology",
+            "hydrology",
+            "atmosphere",
+            "astronomy",
+            "physics",
+            "chemistry",
+            "human_made",
+            "computation"
+          ]
         },
         "parent": {
           "description": "Id of the containing system, or null for a top-level system.",
-          "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }]
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "scale": {
           "description": "Typical size range in metres, or null when scale does not apply (e.g. a simulation).",
           "oneOf": [
             {
               "type": "object",
-              "required": ["min_m", "max_m"],
+              "required": [
+                "min_m",
+                "max_m"
+              ],
               "additionalProperties": false,
               "properties": {
-                "min_m": { "type": "number", "exclusiveMinimum": 0 },
-                "max_m": { "type": "number", "exclusiveMinimum": 0 }
+                "min_m": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "max_m": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
               }
             },
-            { "type": "null" }
+            {
+              "type": "null"
+            }
           ]
         },
         "patterns": {
           "description": "Ids from patterns.json that this system exhibits. Containers may list none.",
           "type": "array",
-          "items": { "$ref": "#/$defs/id" },
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "search_terms": {
+          "description": "Words the world uses for this system; used to find reference images.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 2
+          },
           "uniqueItems": true
         },
         "generator": {
           "description": "Optional id of a procedural generator that can draw this system.",
-          "oneOf": [{ "type": "string" }, { "type": "null" }]
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
-        "description": { "type": "string" }
+        "description": {
+          "type": "string"
+        }
       }
     }
   }
