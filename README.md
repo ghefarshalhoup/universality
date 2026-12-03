@@ -13,7 +13,7 @@ library and a small set of tools for composing experiences.
 | Space | Purpose | Status |
 | --- | --- | --- |
 | **Atlas** | Navigate systems, patterns and their kinship | Deferred (Phase III) |
-| **Werkstatt** (Workshop) | Collect, compare, stylize and connect imagery | Minimal gallery in `app/` |
+| **Werkstatt** (Workshop) | Collect, compare, stylize and connect imagery | `app/`: Explore, pair view, light table |
 | **Experience** | Finished interactive journeys | Phase II: one journey |
 
 ## Quick start
@@ -47,8 +47,24 @@ py scripts/collect.py dismiss <candidate id> --reason "off topic"
 Only licences that allow adaptations are accepted (CC0, public domain, CC BY,
 CC BY-SA). `--allow-nc` adds non-commercial images, marked `private_only`.
 Duplicates are skipped across sources, across runs and against dismissed
-images. Review candidates in the gallery (each system's panel), open the
-source page to confirm licence and content, then promote or dismiss.
+images. Review candidates on the **light table** in the Werkstatt (`K` keep, `D` drop,
+`S` or → skip, ← back). Open the source page to confirm licence and content
+first. Keeping moves an image into the library; dropping remembers it so it
+is never proposed again. The CLI `promote` and `dismiss` do the same.
+
+## The Werkstatt
+
+- **Explore:** systems by pattern, with a breadcrumb for scale and a trail of
+  your walk. Open a system to see its kin.
+- **Pair view:** two systems face each other. The kinship line is drawn in
+  its level's style (solid, heavy, dashed, dotted) and is itself the slider
+  that crossfades one image into the other. Pick which images to compare.
+- **Light table:** review candidates one by one. Saving goes through
+  `serve.py`, which validates every write and restores the files if the data
+  contract would break.
+
+Design: cyanotype (Anna Atkins' sun prints). Type: Source Serif 4 and
+Atkinson Hyperlegible, bundled in `app/fonts/` under the SIL Open Font Licence.
 
 ## Repository layout
 
