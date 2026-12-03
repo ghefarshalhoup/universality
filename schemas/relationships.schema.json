@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universality.local/schemas/relationships.schema.json",
+  "title": "Relationships — kinship links between systems that share a pattern",
+  "description": "Each link is undirected in meaning; source/target only fix an order. Kinship is NOT transitive.",
+  "type": "object",
+  "required": ["schema_version", "relationships"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relationship" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "relationship": {
+      "type": "object",
+      "required": ["id", "source", "target", "pattern", "kinship", "verdict", "status", "sources", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "source": { "$ref": "#/$defs/id" },
+        "target": { "$ref": "#/$defs/id" },
+        "pattern": { "$ref": "#/$defs/id" },
+        "kinship": {
+          "description": "The highest level the evidence supports — never higher.",
+          "enum": ["mechanistic", "functional", "mathematical", "morphological"]
+        },
+        "verdict": {
+          "description": "Creative priority, independent of kinship.",
+          "enum": ["first_journey", "strong", "good", "rhyme_only"]
+        },
+        "status": {
+          "description": "candidate until a checked source supports it; rejected entries stay with a note.",
+          "enum": ["candidate", "verified", "rejected"]
+        },
+        "sources": {
+          "description": "Ids from sources.json. A verified relationship needs at least one with checked=true.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true
+        },
+        "visual_handle": { "type": "string", "description": "What carries across the transition visually." },
+        "note": { "type": "string", "description": "The honesty note: what is and is not shared." },
+        "origin": { "enum": ["concept_doc", "collage", "research", "new"] },
+        "transition": {
+          "description": "Optional recipe for a procedural morph. Null until one exists.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["generator", "params_from", "params_to"],
+              "additionalProperties": false,
+              "properties": {
+                "generator": { "type": "string" },
+                "params_from": { "type": "object" },
+                "params_to": { "type": "object" },
+                "camera": { "type": "string" }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

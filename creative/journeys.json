@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "journeys": [
+    {
+      "id": "body_to_tree",
+      "title": "The inside of your body becomes a tree",
+      "status": "draft",
+      "arc": "Familiarity → abstraction → transformation → recognition",
+      "steps": [
+        {
+          "move": "start",
+          "system": "human_body",
+          "relationship": null,
+          "pattern": null,
+          "asset": null,
+          "note": "Begin with something intimately familiar."
+        },
+        {
+          "move": "scale_in",
+          "system": "hand_blood_vessels",
+          "relationship": null,
+          "pattern": "branching",
+          "asset": null,
+          "note": "Zoom in until the human disappears and only the branching remains."
+        },
+        {
+          "move": "system",
+          "system": "tree_roots",
+          "relationship": "rel_001",
+          "pattern": "branching",
+          "asset": null,
+          "note": "Colour, material and branching shift: vessels become roots. Kinship: functional."
+        },
+        {
+          "move": "scale_out",
+          "system": "tree",
+          "relationship": null,
+          "pattern": null,
+          "asset": null,
+          "note": "Zoom out: what belonged to the body now belongs to a tree."
+        }
+      ]
+    }
+  ]
+}

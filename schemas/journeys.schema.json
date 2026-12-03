@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universality.local/schemas/journeys.schema.json",
+  "title": "Journeys — ordered moves through the graph",
+  "description": "A journey is a walk: each step is one move along the navigation grammar (scale, system, pattern, time).",
+  "type": "object",
+  "required": ["schema_version", "journeys"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "journeys": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/journey" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "journey": {
+      "type": "object",
+      "required": ["id", "title", "status", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "status": { "enum": ["draft", "ready"] },
+        "arc": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/step" }
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["move", "system"],
+      "additionalProperties": false,
+      "properties": {
+        "move": {
+          "description": "start | scale_in (to a part) | scale_out (to the parent) | system (along a relationship) | pattern (switch active pattern) | time (run the generator)",
+          "enum": ["start", "scale_in", "scale_out", "system", "pattern", "time"]
+        },
+        "system": { "$ref": "#/$defs/id" },
+        "relationship": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "pattern": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "asset": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "relationships": [
+    {
+      "id": "rel_001",
+      "source": "hand_blood_vessels",
+      "target": "tree_roots",
+      "pattern": "branching",
+      "kinship": "functional",
+      "verdict": "first_journey",
+      "status": "candidate",
+      "sources": [
+        "west_brown_enquist_1997",
+        "savage_2008"
+      ],
+      "visual_handle": "Tapering branches; red turns to brown; camera zooms out",
+      "note": "Both transport networks. Vessels sprout toward tissue that needs oxygen; roots grow by hormone-guided elongation and respond to gravity.",
+      "origin": "concept_doc",
+      "transition": null
+    },
+    {
+      "id": "rel_002",
+      "source": "lightning",
+      "target": "lichtenberg_figure",
+      "pattern": "branching",
+      "kinship": "mechanistic",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [
+        "niemeyer_1984"
+      ],
+      "visual_handle": "The same discharge, frozen in plastic",
+      "note": "Both are dielectric breakdown: the same physics at two scales.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_003",
+      "source": "manganese_dendrites",
+      "target": "dla_cluster",
+      "pattern": "branching",
+      "kinship": "mechanistic",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [
+        "witten_sander_1981"
+      ],
+      "visual_handle": "Feathery fractal growth",
+      "note": "Both are diffusion-limited growth. The dendrites are often mistaken for plant fossils.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_004",
+      "source": "bronchial_tree",
+      "target": "tree_crown",
+      "pattern": "branching",
+      "kinship": "functional",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [
+        "west_brown_enquist_1997"
+      ],
+      "visual_handle": "Inverted silhouette; breath and leaves",
+      "note": "Both are gas-exchange surfaces built by branching, but grown by different processes.",
+      "origin": "collage",
+      "transition": null
+    },
+    {
+      "id": "rel_005",
+      "source": "hand_surface_veins",
+      "target": "leaf_venation",
+      "pattern": "branching",
+      "kinship": "functional",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [
+        "katifori_2010"
+      ],
+      "visual_handle": "Vessels under a skin; fluid moving through",
+      "note": "Both distribute fluid. Leaf veins add loops that survive damage. Replaces the collage's palm-lines pair.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_006",
+      "source": "slime_mold_network",
+      "target": "tokyo_rail_network",
+      "pattern": "network",
+      "kinship": "functional",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [
+        "tero_2010"
+      ],
+      "visual_handle": "Glowing yellow tubes become rail lines",
+      "note": "Physarum builds networks with cost and efficiency comparable to the Tokyo rail system.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_007",
+      "source": "sunflower_head",
+      "target": "pine_cone_romanesco",
+      "pattern": "spiral",
+      "kinship": "mechanistic",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [
+        "vogel_1979"
+      ],
+      "visual_handle": "Interlocking spirals counted in Fibonacci numbers",
+      "note": "Both are phyllotaxis: new units placed at the golden angle.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_008",
+      "source": "cloud_vortex_street",
+      "target": "water_vortex_street",
+      "pattern": "vortex",
+      "kinship": "mechanistic",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Alternating swirls trailing downstream",
+      "note": "The same fluid instability across about seven orders of magnitude.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_009",
+      "source": "mud_cracks",
+      "target": "basalt_columns",
+      "pattern": "tessellation",
+      "kinship": "mechanistic",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "A polygon network of cracks",
+      "note": "Both crack by contraction: mud as it dries, lava as it cools.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_010",
+      "source": "fingerprint_ridges",
+      "target": "zebrafish_stripes",
+      "pattern": "stripes",
+      "kinship": "mechanistic",
+      "verdict": "strong",
+      "status": "candidate",
+      "sources": [
+        "glover_2023",
+        "kondo_miura_2010"
+      ],
+      "visual_handle": "Parallel ridges become stripes",
+      "note": "Fingerprint ridges are set by a Turing reaction–diffusion system, the classic stripe mechanism.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_011",
+      "source": "retinal_capillaries",
+      "target": "lightning",
+      "pattern": "branching",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [
+        "niemeyer_1984"
+      ],
+      "visual_handle": "A thin bright branching line; a flash",
+      "note": "Shared branching geometry. Capillaries grow by sprouting; lightning by dielectric breakdown.",
+      "origin": "collage",
+      "transition": null
+    },
+    {
+      "id": "rel_012",
+      "source": "river_delta",
+      "target": "leaf_venation",
+      "pattern": "branching",
+      "kinship": "functional",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [
+        "katifori_2010"
+      ],
+      "visual_handle": "Channels of water become veins of sap",
+      "note": "Rivers collect, leaves distribute: same network job, opposite direction.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_013",
+      "source": "neuron_dendrites",
+      "target": "tree_crown",
+      "pattern": "branching",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Space-filling branches, dark on light",
+      "note": "Both branch to fill space and reach targets; growth mechanisms differ.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_014",
+      "source": "neuron_network",
+      "target": "cosmic_web",
+      "pattern": "network",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [
+        "vazza_feletti_2020"
+      ],
+      "visual_handle": "Nodes and filaments on a dark field",
+      "note": "Statistical similarities found, with neural links approximated by proximity. Different physics.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_015",
+      "source": "nautilus_shell",
+      "target": "ram_horn_snail",
+      "pattern": "spiral",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [
+        "bartlett_2018"
+      ],
+      "visual_handle": "Logarithmic spiral from growth that keeps its proportions",
+      "note": "Not the golden ratio: measured shells don't match it.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_016",
+      "source": "whirlpool",
+      "target": "tornado",
+      "pattern": "vortex",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "A funnel spinning inward",
+      "note": "Both rotating fluid vortices, driven by different forces.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_017",
+      "source": "honeycomb",
+      "target": "basalt_columns",
+      "pattern": "tessellation",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Hexagons",
+      "note": "Same geometry; wax cells vs. cooling cracks.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_018",
+      "source": "plant_epidermis",
+      "target": "dragonfly_wing",
+      "pattern": "tessellation",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Irregular polygon cells (Voronoi-like)",
+      "note": "Similar cell-packing geometry in very different tissues.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_019",
+      "source": "brain_coral",
+      "target": "gray_scott_simulation",
+      "pattern": "stripes",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [
+        "turing_1952"
+      ],
+      "visual_handle": "Meandering labyrinth lines",
+      "note": "The model reproduces the look; coral's growth is not shown to be reaction–diffusion.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_020",
+      "source": "tree_rings",
+      "target": "shell_growth_bands",
+      "pattern": "concentric",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Bands that record time",
+      "note": "Both are periodic accretion recording seasons; different tissues.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_021",
+      "source": "ocean_waves",
+      "target": "sand_ripples",
+      "pattern": "waves",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Repeating crests",
+      "note": "Both wave forms shaped by flow over a surface; dunes move far slower.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_022",
+      "source": "water_droplet",
+      "target": "earth",
+      "pattern": "sphere",
+      "kinship": "mathematical",
+      "verdict": "good",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "A round body catching light",
+      "note": "Both minimize energy into a sphere: surface tension vs. gravity.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_023",
+      "source": "hurricane",
+      "target": "spiral_galaxy",
+      "pattern": "spiral",
+      "kinship": "morphological",
+      "verdict": "rhyme_only",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Rotating arms of cloud become arms of stars",
+      "note": "Same shape, different physics: rain bands vs. density waves.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_024",
+      "source": "mycelium",
+      "target": "neuron_network",
+      "pattern": "network",
+      "kinship": "morphological",
+      "verdict": "rhyme_only",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "White threads in darkness",
+      "note": "They look alike; popular claims that forests 'communicate' through fungi are debated.",
+      "origin": "new",
+      "transition": null
+    },
+    {
+      "id": "rel_025",
+      "source": "tree_rings",
+      "target": "fingerprint_ridges",
+      "pattern": "concentric",
+      "kinship": "morphological",
+      "verdict": "rhyme_only",
+      "status": "candidate",
+      "sources": [
+        "glover_2023"
+      ],
+      "visual_handle": "Concentric lines",
+      "note": "Rings record yearly growth; fingerprint ridges come from a Turing pattern. Different origins.",
+      "origin": "collage",
+      "transition": null
+    },
+    {
+      "id": "rel_026",
+      "source": "human_iris",
+      "target": "ocean_coast",
+      "pattern": "radial",
+      "kinship": "morphological",
+      "verdict": "rhyme_only",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Colour and a round centre",
+      "note": "Colour and composition only.",
+      "origin": "collage",
+      "transition": null
+    },
+    {
+      "id": "rel_027",
+      "source": "palm_creases",
+      "target": "leaf_venation",
+      "pattern": "lines",
+      "kinship": "morphological",
+      "verdict": "rhyme_only",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Lines on a surface",
+      "note": "Creases are skin folds, veins carry fluid. The stronger version: rel_005 (hand veins → leaf veins).",
+      "origin": "collage",
+      "transition": null
+    },
+    {
+      "id": "rel_028",
+      "source": "hand_outline",
+      "target": "tree_roots",
+      "pattern": "branching",
+      "kinship": "morphological",
+      "verdict": "rhyme_only",
+      "status": "candidate",
+      "sources": [],
+      "visual_handle": "Fingers become roots",
+      "note": "Outline only. The stronger version: rel_001 (blood vessels → roots).",
+      "origin": "collage",
+      "transition": null
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universality.local/schemas/visual.schema.json",
+  "title": "Visual identity — art direction, kept apart from knowledge",
+  "type": "object",
+  "required": ["schema_version", "status", "global"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "status": { "enum": ["draft", "approved"] },
+    "global": {
+      "type": "object",
+      "required": ["background", "ink"],
+      "properties": {
+        "background": { "$ref": "#/$defs/color" },
+        "ink": { "$ref": "#/$defs/color" },
+        "muted": { "$ref": "#/$defs/color" },
+        "convention": { "type": "string", "description": "e.g. light lines on a dark ground" },
+        "typeface": { "type": "string" }
+      }
+    },
+    "kinship": {
+      "description": "How each kinship level is drawn (solid, strong, dashed, ghost threads).",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "line": { "enum": ["solid", "strong", "dashed", "ghost"] },
+          "color": { "$ref": "#/$defs/color" }
+        }
+      }
+    },
+    "patterns": {
+      "description": "Per-pattern accents, keyed by pattern id.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": { "accent": { "$ref": "#/$defs/color" } }
+      }
+    },
+    "systems": {
+      "description": "Per-system overrides and generator parameters, keyed by system id.",
+      "type": "object",
+      "additionalProperties": { "type": "object" }
+    }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+  }
+}

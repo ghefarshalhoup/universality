@@ -1,0 +1,29 @@
+# Media never goes in Git — see AGENTS.md
+media/
+*.mp4
+*.mov
+*.webm
+*.gif
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.tif
+*.tiff
+*.raw
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets (API keys for generation services)
+.env
+*.key

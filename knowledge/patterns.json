@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "id": "branching",
+      "name": "Branching",
+      "family": "form",
+      "principle": "Distribution and collection",
+      "models": [
+        "Space colonization (Runions et al.)",
+        "Diffusion-limited aggregation",
+        "Dielectric breakdown model",
+        "L-systems"
+      ],
+      "description": ""
+    },
+    {
+      "id": "spiral",
+      "name": "Spirals",
+      "family": "form",
+      "principle": "Rotation and growth",
+      "models": [
+        "Vogel phyllotaxis (golden angle)",
+        "Logarithmic spiral"
+      ],
+      "description": ""
+    },
+    {
+      "id": "fractal",
+      "name": "Fractals",
+      "family": "form",
+      "principle": "Approximate self-similarity across scales",
+      "models": [
+        "Iterated function systems",
+        "L-systems"
+      ],
+      "description": ""
+    },
+    {
+      "id": "network",
+      "name": "Networks",
+      "family": "principle",
+      "principle": "Connectivity and exchange",
+      "models": [
+        "Adaptive flow networks (Physarum)",
+        "Optimal transport networks",
+        "Cosmological N-body simulation"
+      ],
+      "description": ""
+    },
+    {
+      "id": "tessellation",
+      "name": "Tessellation",
+      "family": "form",
+      "principle": "Spatial organization",
+      "models": [
+        "Voronoi diagrams",
+        "Lloyd relaxation",
+        "Contraction cracking"
+      ],
+      "description": ""
+    },
+    {
+      "id": "waves",
+      "name": "Waves",
+      "family": "process",
+      "principle": "Propagation of disturbances",
+      "models": [
+        "Wave equation",
+        "Shear-flow instabilities"
+      ],
+      "description": ""
+    },
+    {
+      "id": "vortex",
+      "name": "Vortices",
+      "family": "process",
+      "principle": "Rotational flow",
+      "models": [
+        "Navier–Stokes",
+        "Kármán vortex street",
+        "Curl noise"
+      ],
+      "description": ""
+    },
+    {
+      "id": "symmetry",
+      "name": "Symmetry",
+      "family": "form",
+      "principle": "Structural invariance",
+      "models": [
+        "Point groups",
+        "Mirror and rotational symmetry"
+      ],
+      "description": ""
+    },
+    {
+      "id": "sphere",
+      "name": "Spheres",
+      "family": "form",
+      "principle": "Organization under physical forces",
+      "models": [
+        "Surface-energy minimization",
+        "Hydrostatic equilibrium"
+      ],
+      "description": ""
+    },
+    {
+      "id": "reaction_diffusion",
+      "name": "Reaction–diffusion",
+      "family": "process",
+      "principle": "Local reactions and spatial interactions",
+      "models": [
+        "Turing patterns",
+        "Gray–Scott model"
+      ],
+      "description": ""
+    },
+    {
+      "id": "stripes",
+      "name": "Stripes and labyrinths",
+      "family": "form",
+      "principle": "Periodic bands from local interaction",
+      "models": [
+        "Turing patterns",
+        "Gray–Scott model"
+      ],
+      "description": "The visible form most often produced by reaction–diffusion."
+    },
+    {
+      "id": "concentric",
+      "name": "Concentric rings",
+      "family": "form",
+      "principle": "Growth recorded in layers",
+      "models": [
+        "Periodic accretion"
+      ],
+      "description": ""
+    },
+    {
+      "id": "synchronization",
+      "name": "Synchronization",
+      "family": "process",
+      "principle": "Collective rhythm",
+      "models": [
+        "Kuramoto model"
+      ],
+      "description": ""
+    },
+    {
+      "id": "emergence",
+      "name": "Emergence",
+      "family": "principle",
+      "principle": "Collective behaviour arising from interactions",
+      "models": [
+        "Boids",
+        "Cellular automata"
+      ],
+      "description": ""
+    },
+    {
+      "id": "nested_systems",
+      "name": "Nested systems",
+      "family": "principle",
+      "principle": "Hierarchical organization",
+      "models": [],
+      "description": "Expressed in the data as part-of links (system.parent): the Scale axis."
+    },
+    {
+      "id": "cycles",
+      "name": "Cycles",
+      "family": "process",
+      "principle": "Recurring processes and transformation",
+      "models": [],
+      "description": ""
+    },
+    {
+      "id": "radial",
+      "name": "Radial forms",
+      "family": "form",
+      "principle": "Organization around a centre",
+      "models": [],
+      "description": ""
+    },
+    {
+      "id": "lines",
+      "name": "Surface lines",
+      "family": "form",
+      "principle": "Lines on a surface",
+      "models": [],
+      "description": "Kept for collage rhymes; usually morphological only."
+    }
+  ]
+}

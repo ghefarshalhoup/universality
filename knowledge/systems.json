@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "systems": [
+    {
+      "id": "cosmos",
+      "name": "Cosmos",
+      "domain": "astronomy",
+      "parent": null,
+      "scale": {
+        "min_m": 1e+24,
+        "max_m": 1e+27
+      },
+      "patterns": [],
+      "generator": null,
+      "description": "The observable universe."
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "domain": "geology",
+      "parent": "cosmos",
+      "scale": {
+        "min_m": 1000000.0,
+        "max_m": 13000000.0
+      },
+      "patterns": [
+        "sphere"
+      ],
+      "generator": null,
+      "description": "The planet as a whole."
+    },
+    {
+      "id": "human_body",
+      "name": "Human body",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.3,
+        "max_m": 2
+      },
+      "patterns": [],
+      "generator": null,
+      "description": "Container for the body's systems."
+    },
+    {
+      "id": "tree",
+      "name": "Tree",
+      "domain": "botany",
+      "parent": null,
+      "scale": {
+        "min_m": 1,
+        "max_m": 100
+      },
+      "patterns": [],
+      "generator": null,
+      "description": "Container for the tree's systems."
+    },
+    {
+      "id": "hand_blood_vessels",
+      "name": "Blood vessels of the hand",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "tree_roots",
+      "name": "Tree roots",
+      "domain": "botany",
+      "parent": "tree",
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 30
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "lightning",
+      "name": "Lightning",
+      "domain": "atmosphere",
+      "parent": "earth",
+      "scale": {
+        "min_m": 10,
+        "max_m": 10000.0
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "lichtenberg_figure",
+      "name": "Lichtenberg figure in acrylic",
+      "domain": "physics",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 1
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "manganese_dendrites",
+      "name": "Manganese dendrites on rock",
+      "domain": "geology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "dla_cluster",
+      "name": "Diffusion-limited aggregation cluster",
+      "domain": "physics",
+      "parent": null,
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "bronchial_tree",
+      "name": "Bronchial tree of the lung",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.3
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "tree_crown",
+      "name": "Tree crown",
+      "domain": "botany",
+      "parent": "tree",
+      "scale": {
+        "min_m": 1,
+        "max_m": 50
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "hand_surface_veins",
+      "name": "Veins on the back of the hand",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "leaf_venation",
+      "name": "Leaf venation",
+      "domain": "botany",
+      "parent": "tree",
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.3
+      },
+      "patterns": [
+        "branching",
+        "network",
+        "lines"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "retinal_capillaries",
+      "name": "Eyelid and retinal capillaries",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 1e-05,
+        "max_m": 0.01
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "river_delta",
+      "name": "River delta from orbit",
+      "domain": "hydrology",
+      "parent": "earth",
+      "scale": {
+        "min_m": 1000.0,
+        "max_m": 100000.0
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "neuron_dendrites",
+      "name": "Neuron dendrites",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 1e-06,
+        "max_m": 0.001
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "hand_outline",
+      "name": "Hand outline",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 0.1,
+        "max_m": 0.25
+      },
+      "patterns": [
+        "branching"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "slime_mold_network",
+      "name": "Slime mould network (Physarum)",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 1
+      },
+      "patterns": [
+        "network"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "tokyo_rail_network",
+      "name": "Tokyo rail network",
+      "domain": "human_made",
+      "parent": "earth",
+      "scale": {
+        "min_m": 1000.0,
+        "max_m": 100000.0
+      },
+      "patterns": [
+        "network"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "neuron_network",
+      "name": "Neuron network",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 1e-05,
+        "max_m": 0.01
+      },
+      "patterns": [
+        "network"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "cosmic_web",
+      "name": "Cosmic web",
+      "domain": "astronomy",
+      "parent": "cosmos",
+      "scale": {
+        "min_m": 1e+22,
+        "max_m": 1e+25
+      },
+      "patterns": [
+        "network"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "mycelium",
+      "name": "Fungal mycelium",
+      "domain": "mycology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 10
+      },
+      "patterns": [
+        "network"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "sunflower_head",
+      "name": "Sunflower seed head",
+      "domain": "botany",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 0.4
+      },
+      "patterns": [
+        "spiral"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "pine_cone_romanesco",
+      "name": "Pine cone and Romanesco",
+      "domain": "botany",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 0.3
+      },
+      "patterns": [
+        "spiral"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "nautilus_shell",
+      "name": "Nautilus shell",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 0.3
+      },
+      "patterns": [
+        "spiral"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "ram_horn_snail",
+      "name": "Ram horn and snail shell",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 1
+      },
+      "patterns": [
+        "spiral"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "hurricane",
+      "name": "Hurricane from orbit",
+      "domain": "atmosphere",
+      "parent": "earth",
+      "scale": {
+        "min_m": 100000.0,
+        "max_m": 2000000.0
+      },
+      "patterns": [
+        "spiral",
+        "vortex"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "spiral_galaxy",
+      "name": "Spiral galaxy",
+      "domain": "astronomy",
+      "parent": "cosmos",
+      "scale": {
+        "min_m": 1e+19,
+        "max_m": 1e+21
+      },
+      "patterns": [
+        "spiral"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "cloud_vortex_street",
+      "name": "Vortex street behind an island, in clouds",
+      "domain": "atmosphere",
+      "parent": "earth",
+      "scale": {
+        "min_m": 10000.0,
+        "max_m": 100000.0
+      },
+      "patterns": [
+        "vortex"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "water_vortex_street",
+      "name": "Vortex street behind a cylinder in water",
+      "domain": "physics",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "vortex"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "whirlpool",
+      "name": "Whirlpool",
+      "domain": "hydrology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 10
+      },
+      "patterns": [
+        "vortex"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "tornado",
+      "name": "Tornado",
+      "domain": "atmosphere",
+      "parent": "earth",
+      "scale": {
+        "min_m": 10,
+        "max_m": 1000.0
+      },
+      "patterns": [
+        "vortex"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "mud_cracks",
+      "name": "Dried mud cracks",
+      "domain": "geology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 1
+      },
+      "patterns": [
+        "tessellation"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "basalt_columns",
+      "name": "Basalt columns",
+      "domain": "geology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.1,
+        "max_m": 100
+      },
+      "patterns": [
+        "tessellation"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "honeycomb",
+      "name": "Honeycomb",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.5
+      },
+      "patterns": [
+        "tessellation"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "plant_epidermis",
+      "name": "Plant epidermis cells",
+      "domain": "botany",
+      "parent": null,
+      "scale": {
+        "min_m": 1e-05,
+        "max_m": 0.001
+      },
+      "patterns": [
+        "tessellation"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "dragonfly_wing",
+      "name": "Dragonfly wing",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "tessellation",
+        "network"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "fingerprint_ridges",
+      "name": "Fingerprint ridges",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 0.0001,
+        "max_m": 0.02
+      },
+      "patterns": [
+        "stripes",
+        "concentric"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "zebrafish_stripes",
+      "name": "Animal stripes (zebrafish)",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "stripes"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "brain_coral",
+      "name": "Brain coral",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 2
+      },
+      "patterns": [
+        "stripes"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "gray_scott_simulation",
+      "name": "Gray–Scott reaction–diffusion simulation",
+      "domain": "computation",
+      "parent": null,
+      "scale": null,
+      "patterns": [
+        "stripes"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "tree_rings",
+      "name": "Tree rings",
+      "domain": "botany",
+      "parent": "tree",
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 2
+      },
+      "patterns": [
+        "concentric"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "shell_growth_bands",
+      "name": "Shell and coral growth bands",
+      "domain": "biology",
+      "parent": null,
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "concentric"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "ocean_waves",
+      "name": "Ocean waves",
+      "domain": "hydrology",
+      "parent": "earth",
+      "scale": {
+        "min_m": 0.1,
+        "max_m": 100
+      },
+      "patterns": [
+        "waves"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "sand_ripples",
+      "name": "Sand ripples and dunes",
+      "domain": "geology",
+      "parent": "earth",
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 100
+      },
+      "patterns": [
+        "waves"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "water_droplet",
+      "name": "Water droplet",
+      "domain": "physics",
+      "parent": null,
+      "scale": {
+        "min_m": 0.0001,
+        "max_m": 0.01
+      },
+      "patterns": [
+        "sphere"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "human_iris",
+      "name": "Human iris",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 0.001,
+        "max_m": 0.012
+      },
+      "patterns": [
+        "radial"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "ocean_coast",
+      "name": "Ocean and rock coast",
+      "domain": "geology",
+      "parent": "earth",
+      "scale": {
+        "min_m": 1,
+        "max_m": 10000.0
+      },
+      "patterns": [
+        "radial"
+      ],
+      "generator": null,
+      "description": ""
+    },
+    {
+      "id": "palm_creases",
+      "name": "Palm creases",
+      "domain": "biology",
+      "parent": "human_body",
+      "scale": {
+        "min_m": 0.01,
+        "max_m": 0.1
+      },
+      "patterns": [
+        "lines"
+      ],
+      "generator": null,
+      "description": ""
+    }
+  ]
+}

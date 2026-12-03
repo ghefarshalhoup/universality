@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universality.local/schemas/sources.schema.json",
+  "title": "Sources — the evidence behind relationships",
+  "type": "object",
+  "required": ["schema_version", "sources"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "source": {
+      "type": "object",
+      "required": ["id", "title", "type", "url", "checked"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "title": { "type": "string" },
+        "authors": { "type": "string" },
+        "year": { "type": "integer", "minimum": 1500, "maximum": 2100 },
+        "type": { "enum": ["paper", "book", "dataset", "collection", "web"] },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "doi": { "oneOf": [{ "type": "string" }, { "type": "null" }] },
+        "checked": {
+          "description": "true only after a person or tool opened the page and confirmed it supports the claims citing it.",
+          "type": "boolean"
+        },
+        "checked_by": { "oneOf": [{ "type": "string" }, { "type": "null" }] },
+        "checked_on": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "notes": { "type": "string" }
+      },
+      "if": { "properties": { "checked": { "const": true } } },
+      "then": {
+        "required": ["checked_by", "checked_on"],
+        "properties": {
+          "checked_by": { "type": "string" },
+          "checked_on": { "$ref": "#/$defs/date" }
+        }
+      }
+    }
+  }
+}

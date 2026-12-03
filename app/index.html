@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universality — Werkstatt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Universality</h1>
+      <span class="space">Werkstatt</span>
+    </div>
+    <p class="thesis">Diversity is what we perceive. Unity is what we discover.</p>
+    <p class="stats" id="stats" aria-live="polite"></p>
+  </header>
+
+  <div class="layout">
+    <nav class="side" aria-label="Filters">
+      <section>
+        <h2>Patterns</h2>
+        <ul id="pattern-list" class="pattern-list"></ul>
+      </section>
+      <section>
+        <h2>Kinship</h2>
+        <div id="kinship-filters" class="checks"></div>
+      </section>
+      <section>
+        <h2>Status</h2>
+        <div id="status-filters" class="checks"></div>
+      </section>
+      <section>
+        <label class="check"><input type="checkbox" id="show-containers"> Show containers</label>
+      </section>
+      <section>
+        <h2>Journeys</h2>
+        <ul id="journey-list" class="journey-list"></ul>
+      </section>
+    </nav>
+
+    <main class="gallery" id="gallery" aria-label="Systems"></main>
+
+    <aside class="detail" id="detail" aria-label="Selected system" hidden></aside>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "global": {
+    "background": "#0B0D10",
+    "ink": "#E8E6DF",
+    "muted": "#7D8088",
+    "convention": "Light lines on a dark ground (the X-ray convention: Durchleuchtung)",
+    "typeface": "system-ui"
+  },
+  "kinship": {
+    "mechanistic": {
+      "line": "solid",
+      "color": "#E8E6DF"
+    },
+    "functional": {
+      "line": "strong",
+      "color": "#C9B98F"
+    },
+    "mathematical": {
+      "line": "dashed",
+      "color": "#8FA8C9"
+    },
+    "morphological": {
+      "line": "ghost",
+      "color": "#5E6168"
+    }
+  },
+  "patterns": {
+    "branching": {
+      "accent": "#D9825B"
+    },
+    "network": {
+      "accent": "#A98BD9"
+    },
+    "spiral": {
+      "accent": "#D96BA0"
+    },
+    "vortex": {
+      "accent": "#4FB3A9"
+    },
+    "tessellation": {
+      "accent": "#D9C25B"
+    },
+    "stripes": {
+      "accent": "#D95B5B"
+    },
+    "concentric": {
+      "accent": "#7FB35B"
+    },
+    "waves": {
+      "accent": "#5B95D9"
+    },
+    "sphere": {
+      "accent": "#A3A6AD"
+    },
+    "radial": {
+      "accent": "#8C8F96"
+    },
+    "lines": {
+      "accent": "#6E7178"
+    }
+  },
+  "systems": {}
+}

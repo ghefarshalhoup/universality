@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://universality.local/schemas/patterns.schema.json",
+  "title": "Patterns — organizing principles shared across systems",
+  "type": "object",
+  "required": ["schema_version", "patterns"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "patterns": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pattern" }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "pattern": {
+      "type": "object",
+      "required": ["id", "name", "family", "principle"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string" },
+        "family": {
+          "description": "form = a shape you can see; process = a dynamic over time; principle = how the whole is organized.",
+          "enum": ["form", "process", "principle"]
+        },
+        "principle": { "type": "string", "description": "The underlying principle in a few words." },
+        "models": {
+          "description": "Mathematical models or algorithms that can generate the pattern.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}
